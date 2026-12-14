@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "smoke": false,
+  "passed": true,
+  "timestamp_utc": "2026-12-10T17:22:54Z",
+  "elapsed_s": 3394.664,
+  "workers": 8,
+  "params": {
+    "tau": 256,
+    "zeta": 2048,
+    "l_w": 17,
+    "l_eps": 17,
+    "l_x": 24,
+    "l_r": 300,
+    "l_a": 300,
+    "l_b": 250,
+    "l_alpha": 600,
+    "l_beta": 350,
+    "n_features": 5,
+    "safe_primes": true
+  },
+  "model_params_proof_verified": true,
+  "honest": {
+    "trials": 10000,
+    "verified_dd": 10000,
+    "verified_ds": 10000,
+    "score_match": 10000
+  },
+  "soundness": {
+    "trials_per_category": 1000,
+    "accepted": {
+      "tampered_score": 0,
+      "tampered_feature": 0,
+      "tampered_commitment": 0,
+      "tampered_proof_component": 0
+    }
+  }
+}
