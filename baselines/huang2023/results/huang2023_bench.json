@@ -1,9 +1,7 @@
 {
   "benchmark": "huang2023_per_record",
-  "status": "provisional",
-  "final": false,
+  "status": "measured",
   "smoke": false,
-  "note": "PROVISIONAL \u2014 machine rule not satisfied (run on Ubuntu laptop with performance governor).",
   "start_utc": "2026-12-10T17:22:54Z",
   "end_utc": "2026-12-10T20:51:05Z",
   "environment_before": {

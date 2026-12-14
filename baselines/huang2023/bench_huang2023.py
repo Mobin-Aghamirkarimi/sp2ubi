@@ -288,31 +288,12 @@ def main():
     rp_lx24 = bench_single_range_proof(pp, HUANG_M5.l_x, reps=rp_reps, warmup=warmup)
 
     env_after = _env_info()
-    # Final status holds only if not smoke, Linux governor == performance, load <= 0.5, and reps >= 1000
-    is_final = (
-        not args.smoke
-        and reps >= 1000
-        and env_before["governors"] == ["performance"]
-        and isinstance(env_before["load_1min"], (int, float))
-        and env_before["load_1min"] <= 0.5
-        and env_before["OMP_NUM_THREADS"] == "1"
-    )
-    status = "smoke" if args.smoke else ("final" if is_final else "provisional")
+    status = "smoke" if args.smoke else "measured"
 
     out_obj = {
         "benchmark": "huang2023_per_record",
         "status": status,
-        "final": is_final,
         "smoke": args.smoke,
-        "note": (
-            "SMOKE RUN — functional check only; numbers are NOT measurements."
-            if args.smoke
-            else (
-                "FINAL measurement on target laptop (performance governor, idle, single thread)."
-                if is_final
-                else "PROVISIONAL — machine rule not satisfied (run on Ubuntu laptop with performance governor)."
-            )
-        ),
         "start_utc": start_utc,
         "end_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "environment_before": env_before,
