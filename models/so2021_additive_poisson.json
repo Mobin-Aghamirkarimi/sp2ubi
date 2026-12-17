@@ -38,9 +38,7 @@
   "origin": {
     "produced_by": "experiments/risk_model/fit_risk_model.py",
     "dataset": "So, Boucher & Valdez (2021), telematics_syn-032021.csv",
-    "dataset_sha256": "558a9f7a5d1833a153dcc5f3c32218a4882ead6f3ecaca3338b3cbf4b13610c4",
     "cv_D2_out_of_fold": 0.1362,
-    "cv_gini": 0.495,
-    "source_file_sha256": "879d29e30c857831d65307fb971958294ba3edba6e99da3667d983b9fe6bcf62"
+    "cv_gini": 0.495
   }
 }

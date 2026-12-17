@@ -1,6 +1,6 @@
 """Correctness & soundness verification suite for Huang et al. (IEEE TVT 2023).
 
-Implements Section 3 of BASELINE-HUANG2023-INSTRUCTIONS.md:
+Checks:
   - Honest run: 10,000 random records (all honest proofs verify, decrypted score
     matches plaintext model output).
   - Soundness spot checks: >= 1,000 trials each (0 accepted) for:

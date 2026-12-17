@@ -1,7 +1,7 @@
 """Generate Figures A, B, C (vector PDF + PNG, IEEE column width 3.5 in) and
 Table A (LaTeX booktabs) strictly from the benchmark JSON files.
 
-Every number in the figures and Table A is read from JSON — never typed.
+Every number in the figures and Table A is read from the JSON result files.
 
 Usage:
   python -m baselines.huang2023.make_figures_and_table \
@@ -27,7 +27,7 @@ for _f in (
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-# Match SP2UBI paper Fig. 4 style (plot_timing_figures.py)
+# Figure style
 META = {"Creator": None, "Producer": None, "CreationDate": None}
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 INK, INK2, MUTED, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1"
@@ -288,7 +288,7 @@ def _fmt_iqr(stat_t: Tuple[float, float, float], digits: int = 2) -> str:
 def make_table_a(h: Dict, sp: Dict, out_dir: str):
     """Table A (LaTeX booktabs): M1-M8 with medians [IQR], M10 reference, plus qualitative rows."""
     smoke_banner = (
-        "% WARNING: GENERATED FROM SMOKE RUN — NOT FINAL MEASUREMENTS\n"
+        "% WARNING: GENERATED FROM A SMOKE RUN, NOT FINAL MEASUREMENTS\n"
         if h["smoke"] or sp["status"] == "smoke"
         else ""
     )
@@ -356,7 +356,7 @@ def main():
     sp = _extract_sp2ubi(sp_raw, sz_raw)
 
     os.makedirs(args.out_dir, exist_ok=True)
-    tag = "SMOKE — not a measurement" if (h["smoke"] or sp["status"] == "smoke") else ""
+    tag = "SMOKE, not a measurement" if (h["smoke"] or sp["status"] == "smoke") else ""
 
     make_fig_a(h, sp, args.out_dir, tag)
     make_fig_b(h, sp, args.out_dir, tag)

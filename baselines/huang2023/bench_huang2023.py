@@ -5,15 +5,16 @@ Follows the exact measurement protocol of experiments/timings/timing_common.py:
   - Warm-up runs discarded, then >= 1000 timed repetitions (tiny counts in --smoke)
   - Wall-clock timing with time.perf_counter_ns
   - Reports median, IQR (q3 - q1), q1, q3, mean, std, min, max, p5, p95, and raw samples.
+  - A result is final only on an idle machine (1-minute load <= --max-load) with the `performance` governor.
 
-Covers metrics M1-M10 of BASELINE-HUANG2023-INSTRUCTIONS.md:
+Workloads (metrics M1 to M10 of results/comparison_summary.json):
   - Main comparison at m = 5 (SP2UBI workload)
   - Feature scaling at m in {5, 10, 20, 40} (M9)
   - Exact paper workload at n = 34 + single range proof at l_x = 24 (M10)
 
 Usage:
   OMP_NUM_THREADS=1 python -m baselines.huang2023.bench_huang2023 [--smoke] [--reps 1000]
-                                                                 [--warmup 10] [--out PATH]
+                                                                 [--warmup 10] [--max-load 0.5] [--out PATH]
 """
 import argparse
 from dataclasses import replace
@@ -73,6 +74,24 @@ def _load1():
         return os.getloadavg()[0]
     except (AttributeError, OSError):
         return None
+
+
+def final_rule(env: Dict, workload_loads: Dict, max_load: float) -> Dict:
+    """Idle machine and `performance` governor at the start, and no other load before each workload
+    (the benchmark itself adds about 1 to the 1-minute load, hence max_load + 1 there)."""
+    reasons = []
+    req = os.environ.get("TIMING_REQUIRED_CPU", "")
+    if req and req not in str(env.get("cpu", "")):
+        reasons.append(f"CPU is not the {req}")
+    if env.get("governors") != ["performance"]:
+        reasons.append("governor not 'performance' on every core: " + ",".join(map(str, env.get("governors") or [])))
+    load = env.get("load_1min")
+    if not isinstance(load, (int, float)) or load > max_load:
+        reasons.append(f"1-min load {load} > {max_load} at the start")
+    for m, wl in workload_loads.items():
+        if not isinstance(wl, (int, float)) or wl > max_load + 1.0:
+            reasons.append(f"1-min load {wl} > {max_load + 1.0} before workload m={m}")
+    return {"ok": not reasons, "reasons": reasons, "max_load": max_load}
 
 
 def _env_info() -> Dict:
@@ -266,6 +285,8 @@ def main():
     ap.add_argument("--reps", type=int, default=1000, help="Timed repetitions per workload (default 1000)")
     ap.add_argument("--warmup", type=int, default=10, help="Warm-up repetitions (default 10)")
     ap.add_argument("--dims", type=int, nargs="+", default=[5, 10, 20, 34, 40], help="Feature dimensions to benchmark")
+    ap.add_argument("--max-load", type=float, default=0.5,
+                    help="Largest 1-minute load at the start for a final result (default 0.5)")
     ap.add_argument("--out", default="baselines/huang2023/results/huang2023_bench.json")
     args = ap.parse_args()
 
@@ -279,20 +300,27 @@ def main():
     t_setup1 = time.perf_counter_ns()
 
     workloads = {}
+    workload_loads = {}
     for m in args.dims:
-        print(f"[huang2023] benchmarking m={m} (warmup={warmup}, reps={reps}) ...", flush=True)
+        workload_loads[str(m)] = _load1()
+        print(f"[huang2023] benchmarking m={m} (warmup={warmup}, reps={reps}, 1-min load {workload_loads[str(m)]}) ...",
+              flush=True)
         workloads[str(m)] = bench_workload(pp, sk, m, reps=reps, warmup=warmup, keep_raw=(m == 5))
+        workloads[str(m)]["load_1min_at_start"] = workload_loads[str(m)]
 
     rp_reps = 5 if args.smoke else min(reps, 1000)
     print(f"[huang2023] benchmarking single range proof l_x=24 (reps={rp_reps}) ...", flush=True)
     rp_lx24 = bench_single_range_proof(pp, HUANG_M5.l_x, reps=rp_reps, warmup=warmup)
 
     env_after = _env_info()
-    status = "smoke" if args.smoke else "measured"
+    rule = final_rule(env_before, workload_loads, args.max_load)
+    final = rule["ok"] and not args.smoke
+    status = "smoke" if args.smoke else ("final" if final else "provisional")
 
     out_obj = {
         "benchmark": "huang2023_per_record",
         "status": status,
+        "final": final,
         "smoke": args.smoke,
         "start_utc": start_utc,
         "end_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -323,7 +351,8 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(out_obj, f, indent=2)
-    print(f"[huang2023] wrote {args.out} (status={status})", flush=True)
+    print(f"[huang2023] wrote {args.out} (status={status})"
+          + ("" if final or args.smoke else " | " + "; ".join(rule["reasons"])), flush=True)
 
 
 if __name__ == "__main__":

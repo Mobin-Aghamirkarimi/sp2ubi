@@ -255,7 +255,7 @@ def driver_report(
     com_i = pp.fo_commit(r_i, v_i)
     com_i_prime = powmod(com_i, a_i, pp.N)
 
-    # Step 1.6: pi_DD_i (Fig. 6) — auxiliary FO commitments for range-proofed witnesses
+    # Step 1.6: pi_DD_i (Fig. 6): auxiliary FO commitments for range-proofed witnesses
     rho_x = [pp.fo_randomness() for _ in range(n)]
     C_x = tuple(pp.fo_commit(xs[j], rho_x[j]) for j in range(n))
     rho_a = pp.fo_randomness()

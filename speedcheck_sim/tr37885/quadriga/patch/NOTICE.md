@@ -1,6 +1,6 @@
 # QuaDRiGa: third-party modified file
 
-Modified file: `quadriga_src/@qd_builder/get_channels.m` of QuaDRiGa v2.8.1 (git 277866650eb115adb5b3e8ac252b0d1df073596d,
+Modified file: `quadriga_src/@qd_builder/get_channels.m` of QuaDRiGa v2.8.1 (git 2778666,
 https://github.com/fraunhoferhhi/QuaDRiGa), changed on 2026-10-10 by the SP2UBI authors.
 
 Change: an optional fifth input `ray_out`. When it is set, every output channel also carries `par.ray_coeff` (per-ray

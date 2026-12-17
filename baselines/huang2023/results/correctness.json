@@ -2,8 +2,8 @@
   "status": "pass",
   "smoke": false,
   "passed": true,
-  "timestamp_utc": "2026-12-10T17:22:54Z",
-  "elapsed_s": 3394.664,
+  "timestamp_utc": "2026-12-17T01:10:20Z",
+  "elapsed_s": 3176.279,
   "workers": 8,
   "params": {
     "tau": 256,

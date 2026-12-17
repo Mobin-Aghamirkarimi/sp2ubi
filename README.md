@@ -13,9 +13,9 @@ comparison, and the scripts and stored results behind every number of the evalua
   another Python version it installs but fails at import.
 - `curl` for the download script.
 - Optional, for single parts:
-  - SageMath and the lattice estimator (malb/lattice-estimator, commit 53da5982597709ba0fdf94ea37a84d822310fd84) for
+  - SageMath and the lattice estimator (malb/lattice-estimator, commit 53da598) for
     the lattice-security estimate;
-  - Octave 8.4.0 and QuaDRiGa v2.8.1 (git 277866650eb115adb5b3e8ac252b0d1df073596d) with the patch in `speedcheck_sim/`
+  - Octave 8.4.0 and QuaDRiGa v2.8.1 (git 2778666) with the patch in `speedcheck_sim/`
     for a full rerun of the speed-check simulation (eclipse-sumo 1.28.0 is in `requirements/speedcheck_sim.lock`).
 
 ## Installation
@@ -76,10 +76,11 @@ reports. Runtime: short (minutes), medium (up to about an hour), long (hours).
 | Lattice security (Section 7.1) | `SAGE=<sage> LATTICE_ESTIMATOR=<checkout> bash experiments/lattice_security/run_per_attack.sh`, then `.venv/bin/python experiments/lattice_security/summarize_per_attack.py` | `estimate_summary.json`, minimum 242.6 bits | long |
 | Timings, sizes and derived values (Table 7, Section 7.2) | `.venv/bin/python paper_values/derived_values.py` | `paper_values/paper_values.csv` | short |
 | New timings on your machine | `bash experiments/timings/setup_envs.sh`, then `bash experiments/timings/run_timings.sh --out <dir>` | timing files of your machine | hardware-dependent |
-| Comparison with Huang et al. (Table 8) | `bash baselines/huang2023/run.sh` (`--smoke` for a quick check) | `baselines/huang2023/results/` | long |
+| RSU speed estimation per crossing (Table 8) | `OMP_NUM_THREADS=1 .venv-speed/bin/python experiments/timings/bench_fdoa_fit.py` | `experiments/timings/results/fdoa_fit.json` | short |
+| Comparison with Huang et al. (Table 9) | `bash baselines/huang2023/run.sh` (`--smoke` for a quick check) | `baselines/huang2023/results/` | long |
 | Fig. 2 (FDOA principle) | `.venv-speed/bin/python experiments/figures/plot_fdoa_principle.py` | `fig_fdoa_principle.pdf` | short |
 | Fig. 3 (detection rates) | `.venv-sim/bin/python speedcheck_sim/tr37885/reports/detection_figure.py --check` | `detection_figure.csv` | short |
-| Table 10, urban estimator, Table 6 (matching) | see `speedcheck_sim/README.md` | stored report files | short (stored outputs) to very long (full runs) |
+| Table 12, urban estimator, Table 6 (matching) | see `speedcheck_sim/README.md` | stored report files | short (stored outputs) to very long (full runs) |
 
 ## Speed-check simulation
 

@@ -17,7 +17,7 @@ sites, and the detection rules with it).
 ## Requirements
 
 Python 3.12 with `requirements/speedcheck_sim.lock` (includes eclipse-sumo 1.28.0). A full run also needs Octave 8.4.0
-and QuaDRiGa v2.8.1 (commit 277866650eb115adb5b3e8ac252b0d1df073596d), patched by
+and QuaDRiGa v2.8.1 (commit 2778666), patched by
 `tr37885/quadriga/patch/build_patched_tree.sh`; the patched tree is found through the environment variable
 `QUADRIGA_PATCHED_DIR` (default `speedcheck_sim/quadriga_patched`). The report generators need numpy, scipy and
 matplotlib only.
@@ -29,7 +29,7 @@ repository root; `python` below is `.venv-sim/bin/python`. Commands are run from
 
 | Result | Command | Runtime |
 |---|---|---|
-| Study 1 from the stored outputs: `table_A` (Table 10), `table_B` (highway cells of Fig. 3), the number file of every study-1 value of Section 7.4 and of Table 6 (matching), the report figures `fig_C` and `fig_D` (data of Figs. 7 and 8) and the diagnostic figures `fig_E`, `fig_S1` | `mkdir -p runs && for f in results/stage2/*.tar.gz; do tar xzf "$f" -C runs; done`, then `cd tr37885`, `SPEEDCHECK_RUNS=../runs python reports/make_reports.py --tag primary --out ../out`, `python reports/number_macros.py --tag primary --numbers ../out/numbers_primary.json --out ../out/speedpath-numbers.tex`, `python reports/select_texts.py --tag primary --out ../out` | short |
+| Study 1 from the stored outputs: `table_A` (Table 12), `table_B` (highway cells of Fig. 3), the number file of every study-1 value of Section 7.4 and of Table 6 (matching), the report figures `fig_C` and `fig_D` and the diagnostic figures `fig_E`, `fig_S1` | `mkdir -p runs && for f in results/stage2/*.tar.gz; do tar xzf "$f" -C runs; done`, then `cd tr37885`, `SPEEDCHECK_RUNS=../runs python reports/make_reports.py --tag primary --out ../out`, `python reports/number_macros.py --tag primary --numbers ../out/numbers_primary.json --out ../out/speedpath-numbers.tex`, `python reports/select_texts.py --tag primary --out ../out` | short |
 | Study 2 (survey in traffic; development of the urban estimator) from the stored stage-3 outputs | `cd tr37885`, `python reports/s2_texts.py --criteria ../results/study2/heldout/criteria_s2_dev_s2_heldout.json --outcome ../results/study2/heldout/outcome_s2_dev_s2_heldout.json --decision ../results/study2/step0_decision.json --out ../out2 --tag dev_s2_heldout`; `python reports/study2_derived_values.py --check` | short |
 | Constants files | build the patched QuaDRiGa tree (`QUADRIGA_DIR=<QuaDRiGa checkout> QUADRIGA_PATCHED_DIR=$PWD/quadriga_patched bash tr37885/quadriga/patch/build_patched_tree.sh`), then `cd tr37885`, `python make_constants.py` (study 1); `python make_constants.py --study2 --study2-calibration config/study2_calibration.json --study2-timestamped --study2-merge-done --study2-selected ../results/study2/step0_decision.json --study2-seeds config/study2_seed_record.json --out config/study2_constants.json` (study 2) | short |
 | Study 1, full run | `bash tr37885/run_study1.sh` | very long |
@@ -134,7 +134,7 @@ they seed the random generators or name stored outputs.
   rule, `R3` consistency rule (keys such as `r1_thr`, `r2_epoch`, `r3_inhouse`).
 - Constants blocks `evaluation_v4`, `evaluation_v5` (study 1) and `evaluation_v6` (study 2); `step0` (constants block
   and the file names `step0_decision.json`, `step0_report.json`) is the development stage of study 2.
-- Key prefixes of the number files: `A|` (`table_A`, Table 10), `B|` (`table_B`, Fig. 3), `C|`, `D|`, `E|` (report figures `fig_C`, `fig_D`, `fig_E`), `K|` (realized K),
+- Key prefixes of the number files: `A|` (`table_A`, Table 12), `B|` (`table_B`, Fig. 3), `C|`, `D|`, `E|` (report figures `fig_C`, `fig_D`, `fig_E`), `K|` (realized K),
   `S|` (sensitivities), `E5|` (matching simulation), `reg|` (study-1 design record), `S2|`, `A2|`, `S2b|`, `S2d|`
   (study 2). Experiment labels `E1` (site-accuracy simulation), `E2` (decision simulation), `E3` (consistency
   simulation), `E5` (matching simulation) appear in key names and module aliases.
