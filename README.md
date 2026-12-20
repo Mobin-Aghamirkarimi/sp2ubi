@@ -34,7 +34,7 @@ The other parts use their own pinned environments, created the same way:
 |---|---|---|
 | `.venv` | `requirements/core.lock` | implementation, tests, HomMAC checks, dating, sizes, evaluation-key check, derived values, risk-path timings |
 | `.venv-riskmodel` | `requirements/riskmodel.lock` | risk-model fit |
-| `.venv-speed` | `requirements/speed.lock` | Fig. 2, speed-path timings, figures of the Huang et al. comparison |
+| `.venv-speed` | `requirements/speed.lock` | Fig. 3, speed-path timings, figures of the Huang et al. comparison |
 | `.venv-paillier` | `requirements/paillier.lock` | Paillier baseline and the Huang et al. re-implementation (created by `experiments/timings/setup_envs.sh`) |
 | `.venv-sim` | `requirements/speedcheck_sim.lock` | speed-check simulation |
 
@@ -70,17 +70,17 @@ reports. Runtime: short (minutes), medium (up to about an hour), long (hours).
 |---|---|---|---|
 | Protocol tests (Section 7.1) | `.venv/bin/python -m pytest -q tests` | all tests pass | short |
 | Numerical check of Theorem 3 (Section 6.6) | `.venv/bin/python experiments/hommac_checks/hommac_checks.py` | `hommac_checks.json` | medium |
-| Dating of a single record (Table 5) | `.venv/bin/python experiments/dating/record_classes.py`, then `insurer_alone_dating.py`, then `coalition_dating.py` (same folder) | the three result files | medium |
+| Dating of a single record (Table 4) | `.venv/bin/python experiments/dating/record_classes.py`, then `insurer_alone_dating.py`, then `coalition_dating.py` (same folder) | the three result files | medium |
 | Risk model (Section 7.1) | `.venv-riskmodel/bin/python experiments/risk_model/fit_risk_model.py` | `integer_model.json` (Gini 0.495) | medium |
-| Parameters and sizes (Section 7.1, Table 7) | `.venv/bin/python experiments/sizes/<script>.py` for `risk_path_sizes`, `simpler_designs_sizes`, `settlement_sizes`, `baseline_params`, `speed_beacon_emission`, `smudging_scale_range` | the files of `experiments/sizes/results/` | short |
+| Parameters and sizes (Section 7.1, Table 6) | `.venv/bin/python experiments/sizes/<script>.py` for `risk_path_sizes`, `simpler_designs_sizes`, `settlement_sizes`, `baseline_params`, `speed_beacon_emission`, `smudging_scale_range` | the files of `experiments/sizes/results/` | short |
 | Lattice security (Section 7.1) | `SAGE=<sage> LATTICE_ESTIMATOR=<checkout> bash experiments/lattice_security/run_per_attack.sh`, then `.venv/bin/python experiments/lattice_security/summarize_per_attack.py` | `estimate_summary.json`, minimum 242.6 bits | long |
-| Timings, sizes and derived values (Table 7, Section 7.2) | `.venv/bin/python paper_values/derived_values.py` | `paper_values/paper_values.csv` | short |
+| Timings, sizes and derived values (Table 6, Section 7.2) | `.venv/bin/python paper_values/derived_values.py` | `paper_values/paper_values.csv` | short |
 | New timings on your machine | `bash experiments/timings/setup_envs.sh`, then `bash experiments/timings/run_timings.sh --out <dir>` | timing files of your machine | hardware-dependent |
-| RSU speed estimation per crossing (Table 8) | `OMP_NUM_THREADS=1 .venv-speed/bin/python experiments/timings/bench_fdoa_fit.py` | `experiments/timings/results/fdoa_fit.json` | short |
-| Comparison with Huang et al. (Table 9) | `bash baselines/huang2023/run.sh` (`--smoke` for a quick check) | `baselines/huang2023/results/` | long |
-| Fig. 2 (FDOA principle) | `.venv-speed/bin/python experiments/figures/plot_fdoa_principle.py` | `fig_fdoa_principle.pdf` | short |
-| Fig. 3 (detection rates) | `.venv-sim/bin/python speedcheck_sim/tr37885/reports/detection_figure.py --check` | `detection_figure.csv` | short |
-| Table 12, urban estimator, Table 6 (matching) | see `speedcheck_sim/README.md` | stored report files | short (stored outputs) to very long (full runs) |
+| RSU speed estimation per crossing (Table 7) | `OMP_NUM_THREADS=1 .venv-speed/bin/python experiments/timings/bench_fdoa_fit.py` | `experiments/timings/results/fdoa_fit.json` | short |
+| Comparison with Huang et al. (Fig. 6) | `bash baselines/huang2023/run.sh` (`--smoke` for a quick check) | `baselines/huang2023/results/` | long |
+| Fig. 3 (FDOA principle) | `.venv-speed/bin/python experiments/figures/plot_fdoa_principle.py` | `fig_fdoa_principle.pdf` | short |
+| Fig. 7 (detection rates) | `.venv-sim/bin/python speedcheck_sim/tr37885/reports/detection_figure.py --check` | `detection_figure.csv` | short |
+| Table 9, urban estimator, Table 5 (matching) | see `speedcheck_sim/README.md` | stored report files | short (stored outputs) to very long (full runs) |
 
 ## Speed-check simulation
 

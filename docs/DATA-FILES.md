@@ -1,6 +1,6 @@
 # Data files of the decision-level evaluation
 
-This file describes the columns of the data files behind the detection results of the SP2UBI paper (Fig. 3 and Section
+This file describes the columns of the data files behind the detection results of the SP2UBI paper (Fig. 7 and Section
 7.4). In this repository they are
 `speedcheck_sim/results/reports/primary/table_B.csv`, `speedcheck_sim/results/study3/urban_rows.csv` and
 `speedcheck_sim/results/study3/detection_runs.json`. "Study 1" is the evaluation behind the per-cell table of the paper,
@@ -25,7 +25,7 @@ channel model, worse of both).
 The paper uses these metrics, each per vehicle-year: `punitive_per_year` and `punitive_ub95`, the share of vehicle-years
 in which the residual rule flags, with its 95 % upper confidence bound (UB95); `escalation_per_year`, the share with at
 least one notice-rule flag; and `punitive_union_per_year` and `punitive_union_ub95`, the share in which the residual or
-the notice rule flags, with its UB95 (the detection and false-flag rates of Fig. 3 of the paper). The per-epoch columns
+the notice rule flags, with its UB95 (the detection and false-flag rates of Fig. 7 of the paper). The per-epoch columns
 are `entries_per_epoch_mean`, `crossings_per_epoch_mean` and `low_m_share` (share of epochs with fewer than five
 entries). The paper does not use the other columns; one of them, `inspections_per_year` (mean number of notice-rule
 flags), depends on the example insurer reaction used in the simulation (notice-rule
