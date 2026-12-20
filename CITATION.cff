@@ -9,9 +9,13 @@ date-released: "2026-12-20"
 authors:
   - given-names: Mobin
     family-names: Aghamirkarimi
+    orcid: "https://orcid.org/0009-0004-1191-725X"
   - given-names: Matin
     family-names: Aghamirkarimi
+    orcid: "https://orcid.org/0009-0002-8536-127X"
   - given-names: Farid
     family-names: Zaredar
+    orcid: "https://orcid.org/0009-0003-3183-7428"
   - given-names: Morteza
     family-names: Amini
+    orcid: "https://orcid.org/0000-0001-7269-779X"
